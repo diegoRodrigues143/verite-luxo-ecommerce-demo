@@ -7,6 +7,8 @@
 Loja completa para uma maison fictícia de bolsas, relógios, óculos e artigos de couro, com estética *quiet luxury*:
 muito espaço negativo, serifada editorial, fotografia de estúdio em fundo bege e movimento lento e contido.
 
+**Demonstração online:** https://verite-luxo-ecommerce-demo.vercel.app
+
 ![Página inicial](docs/capturas/01-inicio.jpg)
 
 | | |
@@ -81,6 +83,7 @@ docs/REFERENCIAS.md  análise de referências e decisões de design
 ```bash
 npm run build && npm start      # em outro terminal
 PORTA=3000 npm run teste        # compra de ponta a ponta no Chrome instalado (14 verificações)
+URL_BASE=https://verite-luxo-ecommerce-demo.vercel.app npm run teste   # o mesmo teste no site publicado
 PORTA=3000 node testes/capturas.mjs   # refaz as capturas do README
 ```
 

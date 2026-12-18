@@ -1,4 +1,4 @@
-// Teste de ponta a ponta: npm run teste   (com a loja rodando; PORTA=3000 por padrão)
+// Teste de ponta a ponta: npm run teste   (com a loja rodando; PORTA=3000 por padrão, ou URL_BASE=https://... para o site publicado)
 // Usa o Chrome instalado. Percorre links, fotos, filtros, busca, favoritos, sacola, checkout e confirmação,
 // no desktop e no celular, e falha se aparecer erro no console.
 import { chromium } from "playwright-core";
@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-const base = `http://localhost:${process.env.PORTA ?? 3000}`;
+const base = process.env.URL_BASE ?? `http://localhost:${process.env.PORTA ?? 3000}`;
 const b = await chromium.launch({ channel: "chrome" });
 const problemas = [];
 const ok = (m) => console.log("ok  ", m);
