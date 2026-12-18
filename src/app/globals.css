@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@theme {
+  --color-noir: #12100e;
+  --color-ivoire: #f7f3ec;
+  --color-sable: #e9e0d2;
+  --color-greige: #cfc3b0;
+  --color-cacao: #3a2a21;
+  --color-pierre: #6e655b;
+  --color-laiton: #806439;
+  --color-laiton-claro: #c9ae7c;
+  --color-erro: #8c2f2a;
+  --font-serifa: var(--fonte-serifa), Georgia, serif;
+  --font-sans: var(--fonte-sans), system-ui, sans-serif;
+  --ease-verite: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --breakpoint-xs: 26rem;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 7rem; scrollbar-gutter: stable; }
+  body { background: var(--color-ivoire); color: var(--color-noir); font-family: var(--font-sans); font-weight: 300; font-size: 1rem; line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  h1, h2, h3 { font-family: var(--font-serifa); font-weight: 400; line-height: 1.05; text-wrap: balance; letter-spacing: -0.01em; }
+  strong, b { font-weight: 500; }
+  button, [role="button"], label, select, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
+  ::selection { background: var(--color-greige); color: var(--color-noir); }
+  img { user-select: none; }
+}
+
+@utility pagina { width: 100%; max-width: 96rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4.5vw, 4.5rem); }
+/* rótulos em caixa-alta espaçada */
+@utility rotulo { font-family: var(--font-sans); font-size: 0.7rem; font-weight: 400; letter-spacing: 0.24em; text-transform: uppercase; line-height: 1.4; }
+@utility abaixo { padding-top: 8.5rem; }
+
+/* sublinhado que se desenha */
+@utility traco {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1px no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 0.6s var(--ease-verite);
+  &:hover, &:focus-visible, &[aria-current="page"] { background-size: 100% 1px; }
+}
+@utility traco-fixo {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  padding-bottom: 2px;
+  &:hover { animation: riscar 0.9s var(--ease-verite); }
+}
+@keyframes riscar {
+  0% { background-size: 100% 1px; background-position: 100% 100%; }
+  45% { background-size: 0% 1px; background-position: 100% 100%; }
+  46% { background-size: 0% 1px; background-position: 0 100%; }
+  100% { background-size: 100% 1px; background-position: 0 100%; }
+}
+
+/* botões: a cor sobe por trás do texto */
+@utility botao {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem;
+  min-height: 3.5rem; padding-inline: 2.25rem;
+  background: var(--color-noir); color: var(--color-ivoire);
+  font-size: 0.72rem; font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase;
+  transition: color 0.5s var(--ease-verite);
+  &::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color-cacao); transform: scaleY(0); transform-origin: bottom; transition: transform 0.6s var(--ease-verite); }
+  &:hover:not(:disabled)::before { transform: scaleY(1); }
+  &:disabled { opacity: 0.45; }
+}
+@utility botao-claro {
+  background: transparent; color: var(--color-noir); box-shadow: inset 0 0 0 1px currentColor;
+  &::before { background: var(--color-noir); }
+  &:hover:not(:disabled) { color: var(--color-ivoire); }
+}
+@utility botao-vidro {
+  background: transparent; color: var(--color-ivoire); box-shadow: inset 0 0 0 1px rgb(247 243 236 / 0.7);
+  &::before { background: var(--color-ivoire); }
+  &:hover:not(:disabled) { color: var(--color-noir); }
+}
+
+@utility campo {
+  width: 100%; height: 3.25rem; padding: 1.1rem 0 0.35rem; background: transparent;
+  border: 0; border-bottom: 1px solid rgb(18 16 14 / 0.3); border-radius: 0; font-size: 1rem; font-weight: 300;
+  transition: border-color 0.4s;
+  &:focus { outline: none; border-color: var(--color-noir); }
+  &[aria-invalid="true"] { border-color: var(--color-erro); }
+}
+
+/* barra que gruda logo abaixo do cabeçalho fixo e sobe quando ele some */
+.sob-cabecalho { top: 0; transition: top 0.7s var(--ease-verite); }
+html[data-cabecalho="visivel"] .sob-cabecalho { top: 4.5rem; }
+@media (min-width: 40rem) { html[data-cabecalho="visivel"] .sob-cabecalho { top: 5rem; } }
+
+/* Gavetas e janelas: <dialog> nativo com entrada e saída animadas */
+@layer base { dialog { margin: 0; padding: 0; border: 0; max-width: none; max-height: none; color: inherit; background: var(--color-ivoire); overscroll-behavior: contain; } }
+dialog.gaveta { position: fixed; inset-block: 0; height: 100dvh; width: min(30rem, 100vw); transition: transform 0.7s var(--ease-verite), overlay 0.7s allow-discrete, display 0.7s allow-discrete; }
+dialog.direita { left: auto; right: 0; transform: translateX(100%); }
+dialog.esquerda { left: 0; right: auto; transform: translateX(-100%); }
+dialog.topo { inset: 0 0 auto 0; width: 100%; max-height: 100dvh; overflow: auto; clip-path: inset(0 0 100% 0); transition: clip-path 0.8s var(--ease-verite), overlay 0.8s allow-discrete, display 0.8s allow-discrete; }
+dialog.gaveta[open] { transform: none; }
+dialog.topo[open] { clip-path: inset(0); }
+@starting-style {
+  dialog.direita[open] { transform: translateX(100%); }
+  dialog.esquerda[open] { transform: translateX(-100%); }
+  dialog.topo[open] { clip-path: inset(0 0 100% 0); }
+}
+dialog::backdrop { background: rgb(18 16 14 / 0); backdrop-filter: blur(0); transition: background 0.6s, backdrop-filter 0.6s, overlay 0.7s allow-discrete, display 0.7s allow-discrete; }
+dialog[open]::backdrop { background: rgb(18 16 14 / 0.4); backdrop-filter: blur(3px); }
+@starting-style { dialog[open]::backdrop { background: rgb(18 16 14 / 0); backdrop-filter: blur(0); } }
+html:has(dialog[open]) { overflow: hidden; }
+
+.sem-barra { scrollbar-width: none; }
+.sem-barra::-webkit-scrollbar { display: none; }
+.surge > * { animation: surgir 0.9s var(--ease-verite) both; animation-delay: calc(var(--i, 0) * 70ms + 150ms); }
+@keyframes surgir { from { opacity: 0; transform: translateY(16px); } }
+
+/* rolagem lenta do zoom do hero */
+@keyframes respirar { from { transform: scale(1.08); } to { transform: scale(1); } }
+@keyframes descer { 0% { transform: translateY(-100%); } 100% { transform: translateY(200%); } }
+
+/* Transição entre páginas */
+::view-transition-old(root) { animation: 0.3s ease both sair; }
+::view-transition-new(root) { animation: 0.6s var(--ease-verite) both entrar; }
+@keyframes sair { to { opacity: 0; } }
+@keyframes entrar { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after, ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
+}
